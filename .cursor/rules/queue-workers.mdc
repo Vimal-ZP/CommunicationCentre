@@ -1,0 +1,17 @@
+---
+description: BullMQ queue and worker conventions for CCP
+globs: ccp-backend/services/workers/**/*.ts,ccp-backend/shared/src/queue/**/*.ts
+alwaysApply: false
+---
+
+# Queue & Worker Conventions
+
+- Queue names: `ccp:{channel}` (e.g., `ccp:email`, `ccp:sms`)
+- Use `createMessageQueue(channel)` and `createChannelWorker(channel, processor, concurrency)`
+- Job data follows `QueueJobData` interface
+- Priority mapping: critical=1, high=2, medium=3, low=4
+- Worker processing flow: fetch message → PROCESSING → send via provider → SENT/FAILED → MessageLog
+- On failure with retries remaining: create RetryQueue entry with exponential backoff
+- On max retries exceeded: set status to DLQ
+- Provider adapters: use factory pattern (`getEmailProvider(config)`)
+- Always create MessageLog entries for both success and failure

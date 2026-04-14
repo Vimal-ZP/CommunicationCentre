@@ -1,0 +1,20 @@
+---
+description: Backend TypeScript conventions for CCP microservices
+globs: ccp-backend/**/*.ts
+alwaysApply: false
+---
+
+# Backend TypeScript Conventions
+
+- Import from `@ccp/shared` for models, middleware, types, config, utils
+- Use `createServiceApp(name)` to bootstrap Express apps
+- Mount routes at `/api/v1/{resource}` in each service (gateway forwards full paths)
+- Use `AppError` for all operational errors (never throw raw Error)
+- In async middleware/handlers, always pass errors via `next(error)` — never re-throw from catch blocks
+- Return `ApiResponse<T>` format: `{ success: true, data, pagination? }`
+- Use `paginate(query)` utility for all list endpoints
+- Use `authMiddleware` for admin portal routes, `apiKeyMiddleware` for app integration routes
+- Validate with Zod schemas via `validateRequest(schema)` middleware
+- Log with `logger` from @ccp/shared (never `console.log`)
+- Queue jobs use `QueueJobData` interface; queue names follow `ccp:{channel}` pattern
+- Config: use `env()` helper for Azure AD values to handle .env placeholders gracefully

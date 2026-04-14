@@ -1,0 +1,44 @@
+{
+  "name": "ccp-backend",
+  "version": "1.0.0",
+  "description": "Communication Centre Platform - Backend Microservices",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "services/api-gateway",
+    "services/auth-service",
+    "services/communication-service",
+    "services/template-service",
+    "services/event-processor",
+    "services/message-dispatcher",
+    "services/workers/email-worker",
+    "services/workers/sms-worker",
+    "services/workers/push-worker"
+  ],
+  "scripts": {
+    "dev": "concurrently -n gateway,auth,comm,template,event,dispatch,email -c blue,green,yellow,magenta,cyan,red,white \"npm run dev:gateway\" \"npm run dev:auth\" \"npm run dev:comm\" \"npm run dev:template\" \"npm run dev:event\" \"npm run dev:dispatch\" \"npm run dev:email\"",
+    "dev:gateway": "npm run dev -w services/api-gateway",
+    "dev:auth": "npm run dev -w services/auth-service",
+    "dev:comm": "npm run dev -w services/communication-service",
+    "dev:template": "npm run dev -w services/template-service",
+    "dev:event": "npm run dev -w services/event-processor",
+    "dev:dispatch": "npm run dev -w services/message-dispatcher",
+    "dev:email": "npm run dev -w services/workers/email-worker",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "seed": "ts-node --transpile-only scripts/seed.ts",
+    "lint": "eslint . --ext .ts",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

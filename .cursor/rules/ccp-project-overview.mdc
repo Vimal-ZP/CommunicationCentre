@@ -1,0 +1,36 @@
+---
+description: CCP project overview and architecture context for all interactions
+alwaysApply: true
+---
+
+# Communication Centre Platform (CCP)
+
+Enterprise multi-tenant, event-driven communication platform.
+
+## Architecture
+- **ccp-backend/**: Express.js microservices (TypeScript, MongoDB, BullMQ/Redis)
+- **ccp-frontend/**: React 18 admin portal (Vite, MUI v5, React Query, Redux Toolkit)
+
+## Services (backend)
+| Service | Port | Purpose |
+|---------|------|---------|
+| API Gateway | 3000 | Reverse proxy to all services |
+| Auth Service | 3001 | Azure AD auth, tenants, applications |
+| Communication Service | 3002 | Message sending, providers, analytics |
+| Template Service | 3003 | Template CRUD, versioning, approval |
+| Event Processor | 3004 | Event-to-template mapping |
+| Message Dispatcher | 3005 | Scheduled messages, retries |
+| Email Worker | 3010 | Email queue processor |
+| SMS Worker | 3011 | SMS queue processor |
+| Push Worker | 3012 | Push queue processor |
+
+## Shared package: `@ccp/shared` at `ccp-backend/shared/`
+All models, middleware, types, config, utils, and queue helpers live here.
+
+## Routing
+The API Gateway uses `pathFilter` to forward full `/api/v1/*` paths to services. Each service mounts routes at `/api/v1/{resource}` directly. No path rewriting occurs.
+
+## Dev Mode
+When Azure AD env vars are placeholders, both frontend (DevAuthProvider) and backend (authMiddleware) activate dev-mode auth using `dev.{base64}.local` tokens with a fixed dev tenant ObjectId.
+
+## Key: Read the AGENTS.md in each service directory for focused context before making changes.

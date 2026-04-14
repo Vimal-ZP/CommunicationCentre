@@ -1,0 +1,15 @@
+---
+description: MongoDB model conventions for CCP
+globs: ccp-backend/shared/src/models/**/*.ts
+alwaysApply: false
+---
+
+# MongoDB Model Rules
+
+- All models live in `ccp-backend/shared/src/models/`
+- Export both the Mongoose model and the TypeScript interface (e.g., `ITenant`)
+- Always add `{ timestamps: true }` to schemas
+- Add indexes for frequently queried fields (tenantId, status, createdAt)
+- Use `Types.ObjectId` for references, with `ref` for population
+- Re-export from `models/index.ts` — update barrel when adding new models
+- Model changes affect ALL services — verify downstream impact

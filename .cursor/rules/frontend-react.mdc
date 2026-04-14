@@ -1,0 +1,20 @@
+---
+description: React frontend conventions for CCP admin portal
+globs: ccp-frontend/src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend React Conventions
+
+- Use functional components with TypeScript
+- API calls via `src/api/client.ts` Axios instance — never use fetch directly
+- Data fetching with React Query (`useQuery`/`useMutation`)
+- Forms: React Hook Form + Zod validation + `@hookform/resolvers`
+- State: Redux Toolkit for global state (auth, theme), React Query for server state
+- Styling: MUI components + `sx` prop — no raw CSS unless absolutely necessary
+- Auth: `useAuth()` hook for login/logout/user info
+- Show loading states (skeletons), error states, and empty states on all pages
+- Use `DataTable` component for all tabular data
+- Use `StatusBadge` for all status displays
+- Use `PageHeader` for consistent page titles
+- Toast notifications via notistack `useSnackbar`

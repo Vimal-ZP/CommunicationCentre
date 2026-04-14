@@ -1,0 +1,21 @@
+{
+  "name": "@ccp/auth-service",
+  "version": "1.0.0",
+  "description": "CCP Auth Service - Authentication, Tenants, Applications, RBAC",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@ccp/shared": "*",
+    "express": "^4.18.2",
+    "@azure/msal-node": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.3"
+  }
+}
